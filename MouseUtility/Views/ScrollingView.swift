@@ -37,7 +37,7 @@ struct ScrollingView: View {
             } header: {
                 Text("Smoothness")
             } footer: {
-                Text("Optional. Does not turn Reverse on or off.")
+                Text("Optional only. A notched mouse wheel cannot feel like a Trackpad — leave Off unless you want softer steps.")
             }
 
             Section {

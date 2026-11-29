@@ -31,7 +31,7 @@ struct CursorLockView: View {
                 Text("Keeps the cursor on this display. If it still slips onto another monitor, clicks / scrolls there are blocked.")
             }
 
-            Section("Manual Toggle") {
+            Section {
                 LabeledContent("Hotkey") {
                     Text("⌥⌘L  or  F9")
                         .font(.system(.body, design: .monospaced))
@@ -44,10 +44,10 @@ struct CursorLockView: View {
                         Text(mod.rawValue).tag(mod)
                     }
                 }
-
-                Text("Hold to temporarily allow clicking on the other monitor without turning lock off.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            } header: {
+                Text("Hotkey & Options")
+            } footer: {
+                Text("Menu bar Cursor Lock is enough for most people. Hotkey is optional. Temporary Unlock lets you click the other monitor while holding a modifier.")
             }
 
             if config.cursorLockMode == .autoApps || config.cursorLockMode == .both {

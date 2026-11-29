@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		B22C33D44E55F66778899AABB /* MenuBarIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11B22C33D44E55F66778899 /* MenuBarIcon.swift */; };
+		D4E5F6A7B8C90123456789AB /* SettingsWindowRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3D4E5F6A7B80123456789AB /* SettingsWindowRegistry.swift */; };
 		95538DB553414081BF65E2B6 /* MouseUtilityApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF6787966EDE4381A0F2D2F0 /* MouseUtilityApp.swift */; };
 		2C87BF7DD5E648C98696F046 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31EE16C3B8A4459DB14482BE /* AppDelegate.swift */; };
 		3DBCFB151BAF42D3B934DA56 /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68441FCF60A422E97F65176 /* MenuBarController.swift */; };
@@ -32,6 +33,7 @@
 
 /* Begin PBXFileReference section */
 		A11B22C33D44E55F66778899 /* MenuBarIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarIcon.swift; sourceTree = "<group>"; };
+		C3D4E5F6A7B80123456789AB /* SettingsWindowRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowRegistry.swift; sourceTree = "<group>"; };
 		8F7CE29CD1CD4A8F882796C4 /* MouseUtility.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MouseUtility.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF6787966EDE4381A0F2D2F0 /* MouseUtilityApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseUtilityApp.swift; sourceTree = "<group>"; };
 		31EE16C3B8A4459DB14482BE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -103,6 +105,7 @@
 				31EE16C3B8A4459DB14482BE /* AppDelegate.swift */,
 				F68441FCF60A422E97F65176 /* MenuBarController.swift */,
 				A11B22C33D44E55F66778899 /* MenuBarIcon.swift */,
+				C3D4E5F6A7B80123456789AB /* SettingsWindowRegistry.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -235,6 +238,7 @@
 				2C87BF7DD5E648C98696F046 /* AppDelegate.swift in Sources */,
 				3DBCFB151BAF42D3B934DA56 /* MenuBarController.swift in Sources */,
 				B22C33D44E55F66778899AABB /* MenuBarIcon.swift in Sources */,
+				D4E5F6A7B8C90123456789AB /* SettingsWindowRegistry.swift in Sources */,
 				4783550A582D4BD5A9249A93 /* EventTapManager.swift in Sources */,
 				47B7880F837B49689350704D /* CursorLocker.swift in Sources */,
 				62D0A2F954C24DD392596A96 /* SmoothScroller.swift in Sources */,
@@ -300,7 +304,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = Z5GD2C3PJ9;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -310,7 +314,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mouseformac.app;
 				PRODUCT_NAME = "Mouse for Mac";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -327,7 +331,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = Z5GD2C3PJ9;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -337,7 +341,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mouseformac.app;
 				PRODUCT_NAME = "Mouse for Mac";
 				SWIFT_EMIT_LOC_STRINGS = YES;

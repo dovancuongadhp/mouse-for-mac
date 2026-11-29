@@ -55,8 +55,8 @@ struct GeneralView: View {
                     }
                 }
 
-                LabeledContent("Event Tap") {
-                    Text(EventTapManager.shared.isRunning ? "Running" : "Idle")
+                LabeledContent("Mouse Capture") {
+                    Text(EventTapManager.shared.isRunning ? "Active" : "Off")
                         .foregroundStyle(.secondary)
                 }
 
@@ -68,7 +68,7 @@ struct GeneralView: View {
                         AccessibilityHelper.openAccessibilitySettings()
                     }
                 } else if !EventTapManager.shared.isRunning {
-                    Button("Start Event Tap") {
+                    Button("Start Mouse Capture") {
                         EventTapManager.shared.restart()
                     }
                 }

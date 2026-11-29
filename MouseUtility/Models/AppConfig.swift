@@ -91,7 +91,12 @@ final class AppConfig: ObservableObject {
         let storedSmooth = defaults.string(forKey: Keys.smoothness) ?? ""
         scrollSmoothness = ScrollSmoothness(rawValue: storedSmooth) ?? .off
         scrollSpeedMultiplier = defaults.object(forKey: Keys.speed) as? Double ?? 1.0
-        cursorLockMode = CursorLockMode(rawValue: defaults.string(forKey: Keys.lockMode) ?? "") ?? .manual
+        let rawLock = defaults.string(forKey: Keys.lockMode) ?? ""
+        cursorLockMode = CursorLockMode(rawValue: rawLock)
+            ?? ([
+                "Manual Toggle": CursorLockMode.manual,
+                "Manual + Auto": CursorLockMode.both,
+            ][rawLock] ?? .manual)
         // Default None so interaction-block on other screens always works unless user opts in.
         tempUnlockModifier = TempUnlockModifier(rawValue: defaults.string(forKey: Keys.tempUnlock) ?? "") ?? .none
         showLockHUD = defaults.object(forKey: Keys.showHUD) as? Bool ?? true
@@ -143,9 +148,9 @@ enum ScrollSmoothness: String, CaseIterable, Identifiable {
 }
 
 enum CursorLockMode: String, CaseIterable, Identifiable {
-    case manual = "Manual Toggle"
+    case manual = "Menu Bar / Hotkey"
     case autoApps = "Auto-Lock on Selected Apps"
-    case both = "Manual + Auto"
+    case both = "Both"
 
     var id: String { rawValue }
 }

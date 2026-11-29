@@ -201,11 +201,9 @@ final class MenuBarController: NSObject {
         }
     }
 
-    /// Close settings → menu bar only.
+    /// Hide settings → menu bar only (keep window alive for Open Settings).
     @objc func quitToMenuBar() {
-        for window in NSApp.windows {
-            window.close()
-        }
+        SettingsWindowRegistry.shared.hideAll()
         if let delegate = NSApp.delegate as? AppDelegate {
             delegate.becomeMenuBarOnly()
         } else {

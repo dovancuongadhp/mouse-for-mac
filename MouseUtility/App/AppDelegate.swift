@@ -48,8 +48,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// - Enable OFF → fully exit
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         if AppConfig.shared.isEnabled {
-            for window in NSApp.windows {
-                window.close()
+            Task { @MainActor in
+                SettingsWindowRegistry.shared.hideAll()
             }
             becomeMenuBarOnly()
             Task { @MainActor in
@@ -71,6 +71,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func becomeMenuBarOnly() {
+        Task { @MainActor in
+            SettingsWindowRegistry.shared.hideAll()
+        }
         NSApp.hide(nil)
         DispatchQueue.main.async {
             let ok = NSApp.setActivationPolicy(.accessory)
@@ -93,21 +96,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func showSettings() {
-        becomeRegularApp()
-        var found = false
-        for window in NSApp.windows where window.canBecomeKey {
-            window.makeKeyAndOrderFront(nil)
-            found = true
-        }
-        if !found {
-            NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-                _ = NSApp.setActivationPolicy(.regular)
-                NSApp.activate(ignoringOtherApps: true)
-                for window in NSApp.windows {
-                    window.makeKeyAndOrderFront(nil)
-                }
-            }
+        Task { @MainActor in
+            SettingsWindowRegistry.shared.show()
         }
     }
 }

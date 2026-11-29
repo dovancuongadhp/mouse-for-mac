@@ -82,6 +82,7 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: .openSettingsWindow)) { _ in
             openWindow(id: "settings")
         }
+        .background(SettingsWindowAccessor())
         .onAppear {
             isAccessibilityTrusted = AccessibilityHelper.isTrusted
             if isAccessibilityTrusted && !EventTapManager.shared.isRunning {

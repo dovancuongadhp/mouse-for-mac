@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	IMPORTANT: App Sandbox MUST remain OFF (com.apple.security.app-sandbox = false / absent).
+	CGEventTap cannot intercept global HID mouse events while sandboxed.
+	Do not enable App Sandbox in Signing & Capabilities.
+	-->
+	<key>com.apple.security.app-sandbox</key>
+	<false/>
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+</dict>
+</plist>

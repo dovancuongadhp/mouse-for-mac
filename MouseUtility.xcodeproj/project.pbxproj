@@ -1,0 +1,368 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B22C33D44E55F66778899AABB /* MenuBarIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11B22C33D44E55F66778899 /* MenuBarIcon.swift */; };
+		95538DB553414081BF65E2B6 /* MouseUtilityApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF6787966EDE4381A0F2D2F0 /* MouseUtilityApp.swift */; };
+		2C87BF7DD5E648C98696F046 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31EE16C3B8A4459DB14482BE /* AppDelegate.swift */; };
+		3DBCFB151BAF42D3B934DA56 /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68441FCF60A422E97F65176 /* MenuBarController.swift */; };
+		4783550A582D4BD5A9249A93 /* EventTapManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F07158435CC34522A38C8011 /* EventTapManager.swift */; };
+		47B7880F837B49689350704D /* CursorLocker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DE3793F47C54F1FA0D827E5 /* CursorLocker.swift */; };
+		62D0A2F954C24DD392596A96 /* SmoothScroller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0484AAE43F7B451D8A16C5B6 /* SmoothScroller.swift */; };
+		87A929A3E4CA4C04ADE5A0F6 /* AccessibilityHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F41FCFC39D46E098942778 /* AccessibilityHelper.swift */; };
+		B3EA54506D4E45DBB3E67553 /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CED4A5CEB97A4948AA4B9011 /* LaunchAtLoginManager.swift */; };
+		553C4FBFD554417C86745AB6 /* AutoLockMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7ADD9770854CDABA9E9E81 /* AutoLockMonitor.swift */; };
+		4023888F973041E4B7593974 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDB4202681DA4ABE916FF705 /* AppConfig.swift */; };
+		217C3229865A4F56AF98B883 /* ButtonMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D4372037DB745578E50A87B /* ButtonMapping.swift */; };
+		36D9BCCE7BA542489E58A725 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30B54E8365E943859A2BE171 /* ContentView.swift */; };
+		646F55781B104B38849095C9 /* GeneralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D81D22A516A8473081231B0E /* GeneralView.swift */; };
+		EA3FEF37FB68408D94F02A99 /* ButtonsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 719A10107EAA4FC4B43C6CD5 /* ButtonsView.swift */; };
+		9A092FE0461246BF88138687 /* ScrollingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CBE8C1AEDE41B69BF5B5A1 /* ScrollingView.swift */; };
+		081880DBAB594C3C81B9D9DA /* CursorLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8001AE6D0799434AA98047FE /* CursorLockView.swift */; };
+		367226F9AE774FCA8DF0E19E /* PermissionBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444A53E370FB4C198370356F /* PermissionBanner.swift */; };
+		C660770A22D94FC7B7436369 /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64FADC4B938742F9910A66B0 /* ShortcutRecorder.swift */; };
+		9500785ED2354476912E5AF0 /* CaptureZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE6895075A094EF58688481D /* CaptureZone.swift */; };
+		65BCF0DDA1624E43AD6A61B6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 42CB22226A684ACCB2E11462 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A11B22C33D44E55F66778899 /* MenuBarIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarIcon.swift; sourceTree = "<group>"; };
+		8F7CE29CD1CD4A8F882796C4 /* MouseUtility.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MouseUtility.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF6787966EDE4381A0F2D2F0 /* MouseUtilityApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseUtilityApp.swift; sourceTree = "<group>"; };
+		31EE16C3B8A4459DB14482BE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		F68441FCF60A422E97F65176 /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
+		F07158435CC34522A38C8011 /* EventTapManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTapManager.swift; sourceTree = "<group>"; };
+		9DE3793F47C54F1FA0D827E5 /* CursorLocker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorLocker.swift; sourceTree = "<group>"; };
+		0484AAE43F7B451D8A16C5B6 /* SmoothScroller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmoothScroller.swift; sourceTree = "<group>"; };
+		84F41FCFC39D46E098942778 /* AccessibilityHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityHelper.swift; sourceTree = "<group>"; };
+		CED4A5CEB97A4948AA4B9011 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
+		EE7ADD9770854CDABA9E9E81 /* AutoLockMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoLockMonitor.swift; sourceTree = "<group>"; };
+		CDB4202681DA4ABE916FF705 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		3D4372037DB745578E50A87B /* ButtonMapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonMapping.swift; sourceTree = "<group>"; };
+		30B54E8365E943859A2BE171 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		D81D22A516A8473081231B0E /* GeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralView.swift; sourceTree = "<group>"; };
+		719A10107EAA4FC4B43C6CD5 /* ButtonsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonsView.swift; sourceTree = "<group>"; };
+		08CBE8C1AEDE41B69BF5B5A1 /* ScrollingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollingView.swift; sourceTree = "<group>"; };
+		8001AE6D0799434AA98047FE /* CursorLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorLockView.swift; sourceTree = "<group>"; };
+		444A53E370FB4C198370356F /* PermissionBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionBanner.swift; sourceTree = "<group>"; };
+		64FADC4B938742F9910A66B0 /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
+		AE6895075A094EF58688481D /* CaptureZone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureZone.swift; sourceTree = "<group>"; };
+		5D21AC99D61A44958F125CF7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B927A64ED4CE41799F534C02 /* MouseUtility.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MouseUtility.entitlements; sourceTree = "<group>"; };
+		42CB22226A684ACCB2E11462 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B33D0E4AF1D84ABD9E82687D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		241FD33A679C4441AA70FC65 = {
+			isa = PBXGroup;
+			children = (
+				B5010975B1BD435C9628F1E8 /* MouseUtility */,
+				D861D978FAF94478AE607D35 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D861D978FAF94478AE607D35 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8F7CE29CD1CD4A8F882796C4 /* MouseUtility.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B5010975B1BD435C9628F1E8 /* MouseUtility */ = {
+			isa = PBXGroup;
+			children = (
+				9D541981A0B24AFFB3A5E102 /* App */,
+				5F33B72CE5FC4A89A5C5C808 /* Core */,
+				37B7459F7D2642928A34F872 /* Models */,
+				9536841750AA4EE2A8EA7492 /* Views */,
+				5DB6D30AC6D14A969B1A3316 /* Resources */,
+			);
+			path = MouseUtility;
+			sourceTree = "<group>";
+		};
+		9D541981A0B24AFFB3A5E102 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FF6787966EDE4381A0F2D2F0 /* MouseUtilityApp.swift */,
+				31EE16C3B8A4459DB14482BE /* AppDelegate.swift */,
+				F68441FCF60A422E97F65176 /* MenuBarController.swift */,
+				A11B22C33D44E55F66778899 /* MenuBarIcon.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5F33B72CE5FC4A89A5C5C808 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				F07158435CC34522A38C8011 /* EventTapManager.swift */,
+				9DE3793F47C54F1FA0D827E5 /* CursorLocker.swift */,
+				0484AAE43F7B451D8A16C5B6 /* SmoothScroller.swift */,
+				84F41FCFC39D46E098942778 /* AccessibilityHelper.swift */,
+				CED4A5CEB97A4948AA4B9011 /* LaunchAtLoginManager.swift */,
+				EE7ADD9770854CDABA9E9E81 /* AutoLockMonitor.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		37B7459F7D2642928A34F872 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CDB4202681DA4ABE916FF705 /* AppConfig.swift */,
+				3D4372037DB745578E50A87B /* ButtonMapping.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9536841750AA4EE2A8EA7492 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				30B54E8365E943859A2BE171 /* ContentView.swift */,
+				D81D22A516A8473081231B0E /* GeneralView.swift */,
+				719A10107EAA4FC4B43C6CD5 /* ButtonsView.swift */,
+				08CBE8C1AEDE41B69BF5B5A1 /* ScrollingView.swift */,
+				8001AE6D0799434AA98047FE /* CursorLockView.swift */,
+				A1B2C3D4E5F60718293A4B5C /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60718293A4B5C /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				444A53E370FB4C198370356F /* PermissionBanner.swift */,
+				64FADC4B938742F9910A66B0 /* ShortcutRecorder.swift */,
+				AE6895075A094EF58688481D /* CaptureZone.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		5DB6D30AC6D14A969B1A3316 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				42CB22226A684ACCB2E11462 /* Assets.xcassets */,
+				5D21AC99D61A44958F125CF7 /* Info.plist */,
+				B927A64ED4CE41799F534C02 /* MouseUtility.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6D822A12FC934CA8AFD918B4 /* MouseUtility */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F4B69F92082646F684BD2F56 /* Build configuration list for PBXNativeTarget "MouseUtility" */;
+			buildPhases = (
+				869FE753C3D84FCAA3D6147D /* Sources */,
+				B33D0E4AF1D84ABD9E82687D /* Frameworks */,
+				1DED076A3F824A49B3923042 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MouseUtility;
+			productName = MouseUtility;
+			productReference = 8F7CE29CD1CD4A8F882796C4 /* MouseUtility.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4B5F6F6C910148EAB97B1A45 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					6D822A12FC934CA8AFD918B4 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = B36EE6AA06CF48B1A8E8205A /* Build configuration list for PBXProject "MouseUtility" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 241FD33A679C4441AA70FC65;
+			productRefGroup = D861D978FAF94478AE607D35 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6D822A12FC934CA8AFD918B4 /* MouseUtility */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1DED076A3F824A49B3923042 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				65BCF0DDA1624E43AD6A61B6 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		869FE753C3D84FCAA3D6147D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				95538DB553414081BF65E2B6 /* MouseUtilityApp.swift in Sources */,
+				2C87BF7DD5E648C98696F046 /* AppDelegate.swift in Sources */,
+				3DBCFB151BAF42D3B934DA56 /* MenuBarController.swift in Sources */,
+				B22C33D44E55F66778899AABB /* MenuBarIcon.swift in Sources */,
+				4783550A582D4BD5A9249A93 /* EventTapManager.swift in Sources */,
+				47B7880F837B49689350704D /* CursorLocker.swift in Sources */,
+				62D0A2F954C24DD392596A96 /* SmoothScroller.swift in Sources */,
+				87A929A3E4CA4C04ADE5A0F6 /* AccessibilityHelper.swift in Sources */,
+				B3EA54506D4E45DBB3E67553 /* LaunchAtLoginManager.swift in Sources */,
+				553C4FBFD554417C86745AB6 /* AutoLockMonitor.swift in Sources */,
+				4023888F973041E4B7593974 /* AppConfig.swift in Sources */,
+				217C3229865A4F56AF98B883 /* ButtonMapping.swift in Sources */,
+				36D9BCCE7BA542489E58A725 /* ContentView.swift in Sources */,
+				646F55781B104B38849095C9 /* GeneralView.swift in Sources */,
+				EA3FEF37FB68408D94F02A99 /* ButtonsView.swift in Sources */,
+				9A092FE0461246BF88138687 /* ScrollingView.swift in Sources */,
+				081880DBAB594C3C81B9D9DA /* CursorLockView.swift in Sources */,
+				367226F9AE774FCA8DF0E19E /* PermissionBanner.swift in Sources */,
+				C660770A22D94FC7B7436369 /* ShortcutRecorder.swift in Sources */,
+				9500785ED2354476912E5AF0 /* CaptureZone.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1FBEE224D20F48B0A6D237FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		EB678823AF5C44BFA2E8B5CF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		D88C4F1D561148749FDA1D74 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MouseUtility/Resources/MouseUtility.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MouseUtility/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mouseformac.app;
+				PRODUCT_NAME = "Mouse for Mac";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		078C6AA078184A629E14C962 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MouseUtility/Resources/MouseUtility.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MouseUtility/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mouseformac.app;
+				PRODUCT_NAME = "Mouse for Mac";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B36EE6AA06CF48B1A8E8205A /* Build configuration list for PBXProject "MouseUtility" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1FBEE224D20F48B0A6D237FE /* Debug */,
+				EB678823AF5C44BFA2E8B5CF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F4B69F92082646F684BD2F56 /* Build configuration list for PBXNativeTarget "MouseUtility" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D88C4F1D561148749FDA1D74 /* Debug */,
+				078C6AA078184A629E14C962 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4B5F6F6C910148EAB97B1A45 /* Project object */;
+}

@@ -15,10 +15,11 @@ struct GeneralView: View {
                         } else {
                             EventTapManager.shared.refreshSmoothScroll()
                         }
+                        MenuBarController.shared.refreshIcon()
                         MenuBarController.shared.rebuildMenu()
                     }
             } footer: {
-                Text("When off, remapping and scroll changes pause. ⌘Q hides the window; Quit fully only works after Enable is off.")
+                Text("X or ⌘Q → hide Dock, stay in menu bar. Turn off Enable, then Quit → exit completely. Icon: filled=On, outline=Off.")
             }
 
             Section("Launch & Background") {
@@ -60,6 +61,9 @@ struct GeneralView: View {
                 }
 
                 if !isAccessibilityTrusted {
+                    Text("Grant once for this signed build — it will stick across relaunches.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     Button("Open Accessibility Settings") {
                         AccessibilityHelper.openAccessibilitySettings()
                     }

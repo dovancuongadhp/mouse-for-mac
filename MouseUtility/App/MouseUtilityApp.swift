@@ -14,9 +14,9 @@ struct MouseUtilityApp: App {
         .defaultSize(width: 760, height: 520)
         .commands {
             CommandGroup(replacing: .newItem) {}
-            // ⌘Q → terminate request → AppDelegate cancels if still Enable
+            // ⌘Q → AppDelegate: Enable ON = menu bar; Enable OFF = full quit
             CommandGroup(replacing: .appTermination) {
-                Button("Quit Mouse for Mac") {
+                Button("Quit") {
                     NSApp.terminate(nil)
                 }
                 .keyboardShortcut("q", modifiers: .command)

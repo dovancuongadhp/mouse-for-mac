@@ -36,11 +36,9 @@ final class MenuBarController: NSObject {
             }
         }
 
-        // Always show by default; preference can hide later.
         if AppConfig.shared.showInMenuBar {
             show()
         } else {
-            // Prefer visible menubar so the app isn't "lost" after ⌘Q.
             AppConfig.shared.showInMenuBar = true
             show()
         }
@@ -48,7 +46,7 @@ final class MenuBarController: NSObject {
 
     func show() {
         if statusItem == nil {
-            let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+            let item = NSStatusBar.system.statusItem(withLength: 24)
             item.isVisible = true
             statusItem = item
         }
@@ -63,19 +61,48 @@ final class MenuBarController: NSObject {
         }
     }
 
-    private func refreshIcon() {
+    func refreshIcon() {
         guard let button = statusItem?.button else { return }
-        let locked = AppConfig.shared.isCursorCurrentlyLocked
-        let image = MenuBarIcon.make(locked: locked)
-        button.image = image
+        let config = AppConfig.shared
+        let enabled = config.isEnabled
+        let locked = config.isCursorCurrentlyLocked
+
+        button.image = MenuBarIcon.make(enabled: enabled, locked: locked)
         button.imagePosition = .imageOnly
-        button.toolTip = locked ? "Mouse for Mac — Cursor Locked" : "Mouse for Mac"
+        button.appearsDisabled = false
+        // Never fade — Off is outline-only at full opacity.
+        button.alphaValue = 1.0
+
+        var tip = "Mouse for Mac"
+        if !enabled {
+            tip += " — Off"
+        } else if locked {
+            tip += " — On · Cursor Locked"
+        } else {
+            tip += " — On"
+            if config.reverseScrollVertical {
+                tip += " · Reverse Scroll"
+            }
+        }
+        button.toolTip = tip
     }
 
     func rebuildMenu() {
         guard let statusItem else { return }
         let config = AppConfig.shared
         let menu = NSMenu()
+
+        let statusTitle: String = {
+            if !config.isEnabled { return "Status: Off" }
+            if config.isCursorCurrentlyLocked { return "Status: On · Cursor Locked" }
+            var parts = ["Status: On"]
+            if config.reverseScrollVertical { parts.append("Reverse Scroll") }
+            return parts.joined(separator: " · ")
+        }()
+        let statusRow = NSMenuItem(title: statusTitle, action: nil, keyEquivalent: "")
+        statusRow.isEnabled = false
+        menu.addItem(statusRow)
+        menu.addItem(.separator())
 
         let enableItem = NSMenuItem(
             title: "Enable Mouse for Mac",
@@ -117,14 +144,24 @@ final class MenuBarController: NSObject {
 
         menu.addItem(.separator())
 
+        // ⌘Q: Enable ON → menu bar; Enable OFF → full quit
         let quitItem = NSMenuItem(
-            title: config.isEnabled ? "Quit (turn off Enable first)" : "Quit Mouse for Mac",
-            action: #selector(quit),
+            title: config.isEnabled ? "Quit to Menu Bar" : "Quit Mouse for Mac",
+            action: #selector(handleQuit),
             keyEquivalent: "q"
         )
         quitItem.target = self
-        quitItem.isEnabled = !config.isEnabled
         menu.addItem(quitItem)
+
+        if config.isEnabled {
+            let hint = NSMenuItem(
+                title: "Turn off Enable first to quit completely",
+                action: nil,
+                keyEquivalent: ""
+            )
+            hint.isEnabled = false
+            menu.addItem(hint)
+        }
 
         statusItem.menu = menu
     }
@@ -136,6 +173,7 @@ final class MenuBarController: NSObject {
         } else {
             EventTapManager.shared.refreshSmoothScroll()
         }
+        refreshIcon()
         rebuildMenu()
     }
 
@@ -143,6 +181,7 @@ final class MenuBarController: NSObject {
         let next = !AppConfig.shared.reverseScrollVertical
         AppConfig.shared.reverseScrollVertical = next
         AppConfig.shared.reverseScrollHorizontal = next
+        refreshIcon()
         rebuildMenu()
     }
 
@@ -153,28 +192,31 @@ final class MenuBarController: NSObject {
     }
 
     @objc private func openSettings() {
-        NSApp.setActivationPolicy(.regular)
-        NSApp.activate(ignoringOtherApps: true)
-        var found = false
-        for window in NSApp.windows where window.canBecomeKey {
-            window.makeKeyAndOrderFront(nil)
-            found = true
-        }
-        if !found {
+        if let delegate = NSApp.delegate as? AppDelegate {
+            delegate.showSettings()
+        } else {
+            NSApp.setActivationPolicy(.regular)
+            NSApp.activate(ignoringOtherApps: true)
             NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
         }
     }
 
-    @objc private func quit() {
-        guard !AppConfig.shared.isEnabled else {
-            let alert = NSAlert()
-            alert.messageText = "Turn off Enable first"
-            alert.informativeText = "Uncheck “Enable Mouse for Mac” in Settings (or the menu), then Quit to fully exit. ⌘Q only hides the window."
-            alert.alertStyle = .informational
-            alert.addButton(withTitle: "OK")
-            alert.runModal()
-            return
+    /// Close settings → menu bar only.
+    @objc func quitToMenuBar() {
+        for window in NSApp.windows {
+            window.close()
         }
+        if let delegate = NSApp.delegate as? AppDelegate {
+            delegate.becomeMenuBarOnly()
+        } else {
+            NSApp.setActivationPolicy(.accessory)
+        }
+        show()
+        refreshIcon()
+    }
+
+    @objc private func handleQuit() {
+        // Goes through applicationShouldTerminate — smart Enable check.
         NSApp.terminate(nil)
     }
 }

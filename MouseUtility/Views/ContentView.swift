@@ -64,6 +64,7 @@ struct ContentView: View {
         }
         .navigationTitle("Mouse for Mac")
         .onReceive(trustCheckTimer) { _ in
+            // Silent poll only — never prompts.
             let trusted = AccessibilityHelper.isTrusted
             if trusted != isAccessibilityTrusted {
                 isAccessibilityTrusted = trusted
@@ -72,10 +73,17 @@ struct ContentView: View {
                 }
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .accessibilityTrustDidChange)) { _ in
+            isAccessibilityTrusted = AccessibilityHelper.isTrusted
+            if isAccessibilityTrusted {
+                EventTapManager.shared.start()
+            }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .openSettingsWindow)) { _ in
             openWindow(id: "settings")
         }
         .onAppear {
+            isAccessibilityTrusted = AccessibilityHelper.isTrusted
             if isAccessibilityTrusted && !EventTapManager.shared.isRunning {
                 EventTapManager.shared.start()
             }

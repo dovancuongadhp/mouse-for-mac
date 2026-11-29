@@ -8,9 +8,9 @@ struct PermissionBanner: View {
                 .foregroundStyle(.orange)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Accessibility Permission Required")
+                Text("Turn On Accessibility")
                     .font(.headline)
-                Text("Mouse for Mac needs Accessibility to remap buttons and reverse scroll. Without it, nothing will work.")
+                Text("In System Settings, find “Mouse for Mac” and flip the switch ON. The app will detect it automatically — no need to reopen the permission dialog.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -19,6 +19,7 @@ struct PermissionBanner: View {
             Spacer(minLength: 8)
 
             Button("Open System Settings") {
+                // Silent — never triggers AXIsProcessTrustedWithOptions prompt spam.
                 AccessibilityHelper.openAccessibilitySettings()
             }
             .buttonStyle(.borderedProminent)

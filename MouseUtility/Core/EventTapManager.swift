@@ -46,6 +46,10 @@ final class EventTapManager {
 
         let mask: CGEventMask =
             (1 << CGEventType.scrollWheel.rawValue) |
+            (1 << CGEventType.leftMouseDown.rawValue) |
+            (1 << CGEventType.leftMouseUp.rawValue) |
+            (1 << CGEventType.rightMouseDown.rawValue) |
+            (1 << CGEventType.rightMouseUp.rawValue) |
             (1 << CGEventType.otherMouseDown.rawValue) |
             (1 << CGEventType.otherMouseUp.rawValue) |
             (1 << CGEventType.otherMouseDragged.rawValue) |
@@ -133,8 +137,22 @@ final class EventTapManager {
         if type == .keyDown {
             return handleHotkey(event: event, config: config)
         }
-        if isMoveOrDrag(type) {
-            return handleCursorLock(event: event, config: config)
+
+        // Cursor lock: block interactions on foreign screens FIRST, then confine moves.
+        if CursorLocker.shared.isLocked {
+            let tempUnlock = isTempUnlockHeld(event: event, config: config)
+
+            // Clicks / drags / scrolls on the other display → swallow (khóa thao tác)
+            if isInteractionEvent(type),
+               CursorLocker.shared.shouldBlockInteraction(event: event, tempUnlockActive: tempUnlock) {
+                CursorLocker.shared.pullBackToLockedScreen()
+                return nil
+            }
+
+            // mouseMoved (and remaining drags on the locked screen) → confine
+            if isMoveOrDrag(type) {
+                return CursorLocker.shared.processMoveEvent(event, tempUnlockActive: tempUnlock)
+            }
         }
 
         guard config.isEnabled else {
@@ -153,6 +171,31 @@ final class EventTapManager {
         default:
             return Unmanaged.passUnretained(event)
         }
+    }
+
+    private func isMoveOrDrag(_ type: CGEventType) -> Bool {
+        type == .mouseMoved
+            || type == .leftMouseDragged
+            || type == .rightMouseDragged
+            || type == .otherMouseDragged
+    }
+
+    private func isInteractionEvent(_ type: CGEventType) -> Bool {
+        switch type {
+        case .leftMouseDown, .leftMouseUp,
+             .rightMouseDown, .rightMouseUp,
+             .otherMouseDown, .otherMouseUp,
+             .leftMouseDragged, .rightMouseDragged, .otherMouseDragged,
+             .scrollWheel:
+            return true
+        default:
+            return false
+        }
+    }
+
+    private func isTempUnlockHeld(event: CGEvent, config: AppConfig) -> Bool {
+        guard let flag = config.tempUnlockModifier.cgFlag else { return false }
+        return event.flags.contains(flag)
     }
 
     // MARK: - Device filter
@@ -318,12 +361,12 @@ final class EventTapManager {
     private func handleOtherMouseDragged(event: CGEvent, config: AppConfig) -> Unmanaged<CGEvent>? {
         let buttonNumber = event.getIntegerValueField(.mouseEventButtonNumber)
         guard isSideButton(buttonNumber) else {
-            return handleCursorLock(event: event, config: config)
+            return Unmanaged.passUnretained(event)
         }
 
         let btn = Int32(buttonNumber)
         guard let startLoc = buttonDownLocation[btn], !dragFired.contains(btn) else {
-            return handleCursorLock(event: event, config: config)
+            return Unmanaged.passUnretained(event)
         }
 
         let current = event.location
@@ -347,7 +390,7 @@ final class EventTapManager {
             }
         }
 
-        return handleCursorLock(event: event, config: config)
+        return Unmanaged.passUnretained(event)
     }
 
     private func handleOtherMouseUp(event: CGEvent, config: AppConfig) -> Unmanaged<CGEvent>? {
@@ -390,22 +433,7 @@ final class EventTapManager {
         }
     }
 
-    // MARK: - Cursor lock / hotkey
-
-    private func isMoveOrDrag(_ type: CGEventType) -> Bool {
-        type == .mouseMoved || type == .leftMouseDragged || type == .rightMouseDragged
-    }
-
-    private func handleCursorLock(event: CGEvent, config: AppConfig) -> Unmanaged<CGEvent>? {
-        guard CursorLocker.shared.isLocked else {
-            return Unmanaged.passUnretained(event)
-        }
-        let tempUnlock: Bool = {
-            guard let flag = config.tempUnlockModifier.cgFlag else { return false }
-            return event.flags.contains(flag)
-        }()
-        return CursorLocker.shared.processMoveEvent(event, tempUnlockActive: tempUnlock)
-    }
+    // MARK: - Hotkey
 
     private func handleHotkey(event: CGEvent, config: AppConfig) -> Unmanaged<CGEvent>? {
         let keyCode = event.getIntegerValueField(.keyboardEventKeycode)

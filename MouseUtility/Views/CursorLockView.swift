@@ -28,7 +28,7 @@ struct CursorLockView: View {
             } header: {
                 Text("Status")
             } footer: {
-                Text("Prevents the cursor from escaping onto secondary monitors. Ideal for borderless games like League of Legends.")
+                Text("Keeps the cursor on this display. If it still slips onto another monitor, clicks / scrolls there are blocked.")
             }
 
             Section("Manual Toggle") {
@@ -45,7 +45,7 @@ struct CursorLockView: View {
                     }
                 }
 
-                Text("Hold the modifier to let the cursor cross to another display without unlocking.")
+                Text("Hold to temporarily allow clicking on the other monitor without turning lock off.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -92,7 +92,8 @@ final class AppConfig: ObservableObject {
         scrollSmoothness = ScrollSmoothness(rawValue: storedSmooth) ?? .off
         scrollSpeedMultiplier = defaults.object(forKey: Keys.speed) as? Double ?? 1.0
         cursorLockMode = CursorLockMode(rawValue: defaults.string(forKey: Keys.lockMode) ?? "") ?? .manual
-        tempUnlockModifier = TempUnlockModifier(rawValue: defaults.string(forKey: Keys.tempUnlock) ?? "") ?? .option
+        // Default None so interaction-block on other screens always works unless user opts in.
+        tempUnlockModifier = TempUnlockModifier(rawValue: defaults.string(forKey: Keys.tempUnlock) ?? "") ?? .none
         showLockHUD = defaults.object(forKey: Keys.showHUD) as? Bool ?? true
 
         let rawApps = defaults.string(forKey: Keys.autoLockApps) ?? ""

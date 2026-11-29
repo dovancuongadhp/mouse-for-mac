@@ -6,28 +6,37 @@ import CoreGraphics
 final class CursorLocker {
     static let shared = CursorLocker()
 
-    /// When true, mouse-move / drag events are clamped.
     private(set) var isLocked: Bool = false
-
-    /// Screen to confine the cursor to. Defaults to the screen containing the cursor.
     private var lockedScreen: NSScreen?
 
-    /// 1-point inset so the cursor doesn't trip display-edge hot corners awkwardly.
-    private let edgeInset: CGFloat = 1
+    /// Small inset: keeps hot-corners calm while still allowing LoL edge-pan.
+    private let edgeInset: CGFloat = 2
 
-    private init() {}
+    private init() {
+        // Avoid the default ~0.25s mouse-event blackout after CGWarpMouseCursorPosition,
+        // which makes the cursor feel stuck at screen edges.
+        if let source = CGEventSource(stateID: .combinedSessionState) {
+            source.localEventsSuppressionInterval = 0
+        }
+        if let source = CGEventSource(stateID: .hidSystemState) {
+            source.localEventsSuppressionInterval = 0
+        }
+    }
 
     // MARK: - Lock Control
 
     func lock(to screen: NSScreen? = nil) {
         lockedScreen = screen ?? screenContainingCursor() ?? NSScreen.main
         isLocked = lockedScreen != nil
+        // Clear any accumulated HID delta from before the lock.
+        resetMouseDeltaAssociation()
         notifyStateChange()
     }
 
     func unlock() {
         isLocked = false
         lockedScreen = nil
+        resetMouseDeltaAssociation()
         notifyStateChange()
     }
 
@@ -38,7 +47,6 @@ final class CursorLocker {
     // MARK: - Event Clamping
 
     /// Called from the CGEventTap callback for mouseMoved / *Dragged events.
-    /// Returns a possibly-warped event, or the original if unlocked / temp-unlocked.
     func processMoveEvent(_ event: CGEvent, tempUnlockActive: Bool) -> Unmanaged<CGEvent>? {
         guard isLocked, !tempUnlockActive, let screen = lockedScreen ?? screenContainingCursor() else {
             return Unmanaged.passUnretained(event)
@@ -47,7 +55,6 @@ final class CursorLocker {
         let bounds = clampRect(for: screen)
         var loc = event.location
 
-        // CGEvent uses bottom-left origin matching NSScreen.frame.
         var clamped = false
         if loc.x < bounds.minX { loc.x = bounds.minX; clamped = true }
         if loc.x > bounds.maxX { loc.x = bounds.maxX; clamped = true }
@@ -56,16 +63,23 @@ final class CursorLocker {
 
         if clamped {
             event.location = loc
-            // Warp the hardware cursor so subsequent deltas stay coherent.
+            // Critical: warp alone leaves a huge "virtual" cursor past the edge.
+            // Disconnect → warp → reconnect discards that accumulation so moving
+            // back toward the center works immediately (no sticky edge).
+            CGAssociateMouseAndMouseCursorPosition(0)
             CGWarpMouseCursorPosition(loc)
-            // Prevent macOS from applying the delta that would escape.
-            CGAssociateMouseAndMouseCursorPosition(boolean_t(1))
+            CGAssociateMouseAndMouseCursorPosition(1)
         }
 
         return Unmanaged.passUnretained(event)
     }
 
     // MARK: - Helpers
+
+    private func resetMouseDeltaAssociation() {
+        CGAssociateMouseAndMouseCursorPosition(0)
+        CGAssociateMouseAndMouseCursorPosition(1)
+    }
 
     private func clampRect(for screen: NSScreen) -> CGRect {
         screen.frame.insetBy(dx: edgeInset, dy: edgeInset)
@@ -79,7 +93,11 @@ final class CursorLocker {
     private func notifyStateChange() {
         DispatchQueue.main.async {
             AppConfig.shared.isCursorCurrentlyLocked = self.isLocked
-            NotificationCenter.default.post(name: .cursorLockDidChange, object: nil, userInfo: ["locked": self.isLocked])
+            NotificationCenter.default.post(
+                name: .cursorLockDidChange,
+                object: nil,
+                userInfo: ["locked": self.isLocked]
+            )
         }
     }
 }

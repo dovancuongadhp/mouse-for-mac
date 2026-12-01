@@ -66,8 +66,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        // Spotlight / Dock reopen: bring back the existing window — never create another.
         showSettings()
         return true
+    }
+
+    /// Prevent a second process when Spotlight launches while already running as accessory.
+    func applicationDidBecomeActive(_ notification: Notification) {
+        Task { @MainActor in
+            SettingsWindowRegistry.shared.collapseVisibleDuplicatesIfNeeded()
+        }
     }
 
     func becomeMenuBarOnly() {

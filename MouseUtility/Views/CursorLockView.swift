@@ -28,7 +28,7 @@ struct CursorLockView: View {
             } header: {
                 Text("Status")
             } footer: {
-                Text("Keeps the cursor on this display. If it still slips onto another monitor, clicks / scrolls there are blocked.")
+                Text("Cursor can move freely. On other monitors, clicks / scrolls are blocked (Temporary Unlock to allow).")
             }
 
             Section {

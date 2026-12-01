@@ -5,7 +5,8 @@ struct MouseUtilityApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
-        WindowGroup("Mouse for Mac", id: "settings") {
+        // Single `Window` (not WindowGroup) — Spotlight / reopen must not spawn tabs.
+        Window("Mouse for Mac", id: "settings") {
             ContentView()
                 .frame(minWidth: 700, minHeight: 480)
         }

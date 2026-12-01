@@ -53,7 +53,6 @@ final class EventTapManager {
             (1 << CGEventType.otherMouseDown.rawValue) |
             (1 << CGEventType.otherMouseUp.rawValue) |
             (1 << CGEventType.otherMouseDragged.rawValue) |
-            (1 << CGEventType.mouseMoved.rawValue) |
             (1 << CGEventType.leftMouseDragged.rawValue) |
             (1 << CGEventType.rightMouseDragged.rawValue) |
             (1 << CGEventType.keyDown.rawValue)
@@ -138,21 +137,14 @@ final class EventTapManager {
             return handleHotkey(event: event, config: config)
         }
 
-        // Cursor lock: block interactions on foreign screens FIRST, then confine moves.
-        if CursorLocker.shared.isLocked {
-            let tempUnlock = isTempUnlockHeld(event: event, config: config)
-
-            // Clicks / drags / scrolls on the other display → swallow (khóa thao tác)
-            if isInteractionEvent(type),
-               CursorLocker.shared.shouldBlockInteraction(event: event, tempUnlockActive: tempUnlock) {
-                CursorLocker.shared.pullBackToLockedScreen()
-                return nil
-            }
-
-            // mouseMoved (and remaining drags on the locked screen) → confine
-            if isMoveOrDrag(type) {
-                return CursorLocker.shared.processMoveEvent(event, tempUnlockActive: tempUnlock)
-            }
+        // Cursor lock: allow free movement; swallow clicks/drags/scrolls on other displays.
+        if CursorLocker.shared.isLocked,
+           isInteractionEvent(type),
+           CursorLocker.shared.shouldBlockInteraction(
+               event: event,
+               tempUnlockActive: isTempUnlockHeld(event: event, config: config)
+           ) {
+            return nil
         }
 
         guard config.isEnabled else {
@@ -171,13 +163,6 @@ final class EventTapManager {
         default:
             return Unmanaged.passUnretained(event)
         }
-    }
-
-    private func isMoveOrDrag(_ type: CGEventType) -> Bool {
-        type == .mouseMoved
-            || type == .leftMouseDragged
-            || type == .rightMouseDragged
-            || type == .otherMouseDragged
     }
 
     private func isInteractionEvent(_ type: CGEventType) -> Bool {

@@ -1,13 +1,14 @@
 import AppKit
 import SwiftUI
 
-/// Keeps a strong reference to the settings window so Open Settings works
-/// after the Dock icon is hidden (window is ordered out, not destroyed).
+/// Single settings window — retained across Dock-hide so Open Settings / Spotlight
+/// reopen the same window instead of spawning another tab.
 @MainActor
 final class SettingsWindowRegistry: NSObject {
     static let shared = SettingsWindowRegistry()
 
-    private(set) weak var window: NSWindow?
+    /// Strong retain so an ordered-out window is not deallocated.
+    private var retainedWindow: NSWindow?
     private var closeInterceptor: CloseInterceptor?
 
     private override init() {
@@ -15,38 +16,66 @@ final class SettingsWindowRegistry: NSObject {
     }
 
     func attach(_ window: NSWindow) {
-        self.window = window
         window.isReleasedWhenClosed = false
-        let interceptor = CloseInterceptor()
-        window.delegate = interceptor
-        closeInterceptor = interceptor
+        if retainedWindow !== window {
+            retainedWindow = window
+            let interceptor = CloseInterceptor()
+            window.delegate = interceptor
+            closeInterceptor = interceptor
+        }
+        collapseDuplicates(keeping: window)
     }
 
     func show() {
         _ = NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
 
-        if let window {
+        if let window = retainedWindow ?? existingTitledWindows().first {
+            attach(window)
             if window.isMiniaturized { window.deminiaturize(nil) }
             window.makeKeyAndOrderFront(nil)
             return
         }
 
-        // Fallback: ask SwiftUI WindowGroup to recreate, then retry.
+        // First launch only: ask SwiftUI `Window` scene to materialize once.
         NotificationCenter.default.post(name: .openSettingsWindow, object: nil)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+            guard let self else { return }
             _ = NSApp.setActivationPolicy(.regular)
             NSApp.activate(ignoringOtherApps: true)
-            if let window = self?.window ?? NSApp.windows.first(where: { $0.canBecomeKey && $0.styleMask.contains(.titled) }) {
-                self?.attach(window)
+            if let window = self.retainedWindow ?? self.existingTitledWindows().first {
+                self.attach(window)
                 window.makeKeyAndOrderFront(nil)
             }
         }
     }
 
     func hideAll() {
-        for window in NSApp.windows where window.styleMask.contains(.titled) {
+        for window in existingTitledWindows() {
             window.orderOut(nil)
+        }
+        if let retainedWindow {
+            retainedWindow.orderOut(nil)
+        }
+    }
+
+    /// Called on activate — if Spotlight somehow spawned extras, keep one.
+    func collapseVisibleDuplicatesIfNeeded() {
+        let titled = existingTitledWindows()
+        guard titled.count > 1 else { return }
+        let keeper = retainedWindow ?? titled.first!
+        attach(keeper)
+        keeper.makeKeyAndOrderFront(nil)
+    }
+
+    private func existingTitledWindows() -> [NSWindow] {
+        NSApp.windows.filter { $0.styleMask.contains(.titled) && $0.canBecomeKey }
+    }
+
+    private func collapseDuplicates(keeping keeper: NSWindow) {
+        for window in existingTitledWindows() where window !== keeper {
+            window.orderOut(nil)
+            window.close()
         }
     }
 }

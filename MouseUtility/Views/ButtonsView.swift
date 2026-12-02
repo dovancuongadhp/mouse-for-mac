@@ -42,7 +42,7 @@ struct ButtonsView: View {
                 }
                 .padding(.horizontal)
 
-                Text("If Logi Options+ (or similar) remaps side buttons, set those buttons to Disabled/Generic there first — otherwise macOS never sees Button 4/5.")
+                Text("No mapping keeps the system side button. Add one only when you want to replace it. If Logi Options+ (or similar) remaps side buttons, set those buttons to Disabled/Generic there first — otherwise macOS never sees Button 4/5.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal)

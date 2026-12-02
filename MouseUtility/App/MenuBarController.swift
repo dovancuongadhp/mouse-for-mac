@@ -135,7 +135,7 @@ final class MenuBarController: NSObject {
         menu.addItem(.separator())
 
         let settingsItem = NSMenuItem(
-            title: "Open Settings…",
+            title: "Settings…",
             action: #selector(openSettings),
             keyEquivalent: ","
         )

@@ -48,21 +48,19 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
 struct ContentView: View {
     @StateObject private var config = AppConfig.shared
-    @State private var selectedTab: SettingsTab? = .general
+    @State private var selectedTab: SettingsTab = .general
     @State private var isAccessibilityTrusted = AccessibilityHelper.isTrusted
-    @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @Environment(\.openWindow) private var openWindow
 
     private let trustCheckTimer = Timer.publish(every: 2.0, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        NavigationSplitView(columnVisibility: $columnVisibility) {
+        HStack(spacing: 0) {
             sidebar
-                .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 240)
-        } detail: {
+            Divider()
             detail
         }
-        .navigationTitle("Mouse for Mac")
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onReceive(trustCheckTimer) { _ in
             // Silent poll only — never prompts.
             let trusted = AccessibilityHelper.isTrusted
@@ -94,57 +92,87 @@ struct ContentView: View {
     // MARK: - Sidebar
 
     private var sidebar: some View {
-        List(selection: $selectedTab) {
-            Section {
-                ForEach(SettingsTab.allCases) { tab in
-                    Label {
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(tab.title)
-                            Text(tab.subtitle)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
-                    } icon: {
-                        Image(systemName: tab.icon)
-                            .symbolRenderingMode(.hierarchical)
-                            .foregroundStyle(tab.tint)
-                    }
-                    .tag(tab)
-                }
-            } header: {
-                Text("Mouse for Mac")
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                    .textCase(nil)
-                    .padding(.bottom, 4)
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Mouse for Mac")
+                .font(.headline)
+                .padding(.horizontal, 12)
+                .padding(.top, 14)
+                .padding(.bottom, 8)
+
+            ForEach(SettingsTab.allCases) { tab in
+                sidebarButton(tab)
             }
+
+            Spacer(minLength: 0)
         }
-        .listStyle(.sidebar)
+        .padding(.horizontal, 8)
+        .frame(width: 220)
+        .frame(maxHeight: .infinity)
+        .background(Color(nsColor: .windowBackgroundColor))
+    }
+
+    private func sidebarButton(_ tab: SettingsTab) -> some View {
+        let selected = selectedTab == tab
+        return Button {
+            selectedTab = tab
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: tab.icon)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(tab.tint)
+                    .frame(width: 22)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(tab.title)
+                        .foregroundStyle(.primary)
+                    Text(tab.subtitle)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 6)
+            .background(
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .fill(selected ? Color.accentColor.opacity(0.18) : Color.clear)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Detail
 
-    @ViewBuilder
     private var detail: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(selectedTab.title)
+                .font(.title2.weight(.semibold))
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 4)
+
             if !isAccessibilityTrusted {
                 PermissionBanner()
             }
 
-            Group {
-                switch selectedTab ?? .general {
-                case .general:
-                    GeneralView(config: config, isAccessibilityTrusted: $isAccessibilityTrusted)
-                case .buttons:
-                    ButtonsView(config: config)
-                case .scrolling:
-                    ScrollingView(config: config)
-                case .cursorLock:
-                    CursorLockView(config: config)
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            detailPage
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .navigationTitle((selectedTab ?? .general).title)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Color(nsColor: .controlBackgroundColor))
+    }
+
+    @ViewBuilder
+    private var detailPage: some View {
+        switch selectedTab {
+        case .general:
+            GeneralView(config: config, isAccessibilityTrusted: $isAccessibilityTrusted)
+        case .buttons:
+            ButtonsView(config: config)
+        case .scrolling:
+            ScrollingView(config: config)
+        case .cursorLock:
+            CursorLockView(config: config)
+        }
     }
 }

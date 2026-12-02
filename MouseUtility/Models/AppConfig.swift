@@ -75,6 +75,8 @@ final class AppConfig: ObservableObject {
         static let speed = "scrollSpeedMultiplier"
         static let button4 = "button4Mappings"
         static let button5 = "button5Mappings"
+        /// One-shot: drop the old factory Back/Forward seed that swallowed side buttons.
+        static let clearedFactorySideButtons = "clearedFactorySideButtonMappings"
         static let lockMode = "cursorLockMode"
         static let tempUnlock = "tempUnlockModifier"
         static let showHUD = "showLockHUD"
@@ -106,12 +108,32 @@ final class AppConfig: ObservableObject {
 
         button4Mappings = Self.loadMappings(key: Keys.button4, defaults: defaults)
         button5Mappings = Self.loadMappings(key: Keys.button5, defaults: defaults)
-        if button4Mappings.isEmpty {
-            button4Mappings = [ButtonMapping(trigger: .click, action: .browserBack)]
+        // No factory remap. An empty list passes the real mouse button through,
+        // so Back/Forward (or whatever the mouse already did) survives install.
+        // Older builds seeded Browser Back/Forward in memory and sometimes on disk;
+        // that seed swallows Button 4/5 and posts ⌘[ / ⌘], which drops the buttons
+        // on a Mac where that shortcut is not the system action.
+        if !defaults.bool(forKey: Keys.clearedFactorySideButtons) {
+            if Self.isUneditedFactorySeed(button4Mappings, action: .browserBack) {
+                button4Mappings = []
+                saveMappings([], key: Keys.button4)
+            }
+            if Self.isUneditedFactorySeed(button5Mappings, action: .browserForward) {
+                button5Mappings = []
+                saveMappings([], key: Keys.button5)
+            }
+            defaults.set(true, forKey: Keys.clearedFactorySideButtons)
         }
-        if button5Mappings.isEmpty {
-            button5Mappings = [ButtonMapping(trigger: .click, action: .browserForward)]
-        }
+    }
+
+    /// True only for the single Click → Browser Back/Forward row this app used to insert.
+    /// Anything the user edited (extra row, other action, shortcut, drag) is left alone.
+    static func isUneditedFactorySeed(_ mappings: [ButtonMapping], action: MappableAction) -> Bool {
+        guard mappings.count == 1, let mapping = mappings.first else { return false }
+        return mapping.trigger == .click
+            && mapping.dragDirection == nil
+            && mapping.customShortcut == nil
+            && mapping.action == action
     }
 
     private func saveMappings(_ mappings: [ButtonMapping], key: String) {
